@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Offroad Launcher</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="screen">
+  <div class="stage">
+    <div class="view">
+      <div class="topbar">
+        <div class="wx"><span id="wxText">—</span><span class="dot"></span><span id="dateText">—</span><span class="dot"></span><span>Trail4R</span></div>
+        <div class="status"><span>GPS</span><span id="net">Wi-Fi</span><span class="gear" id="settingsBtn">⚙</span></div>
+      </div>
+
+      <div class="grid">
+        <!-- clock / weather -->
+        <div class="tile clockT">
+          <div><div class="lbl">Home</div>
+            <div class="time" id="clock">--:--</div>
+            <div class="sub" id="dateLong">—</div>
+          </div>
+          <div class="wxbig"><span class="temp" id="wxTemp">—</span><span id="wxDesc" style="color:var(--muted)">Tap ⚙ to set default launcher</span></div>
+        </div>
+
+        <!-- media (only shown when playing) -->
+        <div class="tile mediaT" id="mediaTile">
+          <div class="lbl">Now playing</div>
+          <div class="row">
+            <div class="art"></div>
+            <div style="min-width:0"><p class="tt" id="npTitle">—</p><p class="ar" id="npArtist">—</p></div>
+          </div>
+        </div>
+
+        <!-- map (onX / Google) -->
+        <div class="tile mapT">
+          <svg class="mapface" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="#5f6873" stroke-width="1" opacity=".55">
+              <path d="M-20 60 C80 40 140 90 220 70 320 46 380 90 440 70"/>
+              <path d="M-20 110 C80 90 150 140 240 118 330 96 390 132 440 118"/>
+              <path d="M-20 165 C90 150 150 195 250 172 340 152 390 188 440 176"/>
+              <path d="M-20 220 C80 205 160 245 250 226 340 208 390 244 440 232"/>
+            </g>
+            <path d="M40 260 C120 200 160 150 250 120 320 96 350 60 380 40" fill="none" stroke="#e6902e" stroke-width="3"/>
+          </svg>
+          <div class="mapSwitch" id="mapSwitch">
+            <button class="on" data-m="onx">onX</button>
+            <button data-m="gmaps">Google</button>
+          </div>
+          <div class="pin"></div>
+          <div class="maplabel"><div class="lbl" id="mapName">onX Offroad</div><div id="mapSub" style="font-size:.82em;color:var(--muted)">Tap to open</div></div>
+        </div>
+
+        <!-- inclinometer -->
+        <div class="tile incT" id="incTile">
+          <div class="incHead"><div class="lbl">Inclinometer</div><div class="veh">4Runner ⌄</div></div>
+          <div class="incBody">
+            <div class="incCol">
+              <div class="incVeh">
+                <svg viewBox="0 0 120 74" preserveAspectRatio="xMidYMid meet">
+                  <path class="arc" d="M14 20 A44 44 0 0 0 14 54"/><path class="arc" d="M106 20 A44 44 0 0 1 106 54"/>
+                  <line class="lvl" x1="20" y1="37" x2="100" y2="37"/>
+                  <g id="pitchVeh" transform="rotate(0 60 37)">
+                    <path class="silh" d="M20 44 L20 37 Q21 34 26 34 L38 34 L45 23 Q47 20 52 20 L74 20 Q79 20 82 24 L88 34 L100 35 Q103 35 103 39 L103 44 L94 44 A9 9 0 0 0 76 44 L48 44 A9 9 0 0 0 30 44 Z"/>
+                    <rect class="silh" x="47" y="16" width="30" height="3" rx="1.5"/>
+                    <circle cx="39" cy="45" r="6.5" class="silh"/><circle cx="85" cy="45" r="6.5" class="silh"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="incDeg"><span id="pitchVal">0°</span><span class="u">Pitch</span></div>
+            </div>
+            <div class="incCol">
+              <div class="incVeh">
+                <svg viewBox="0 0 120 74" preserveAspectRatio="xMidYMid meet">
+                  <path class="arc" d="M14 20 A44 44 0 0 0 14 54"/><path class="arc" d="M106 20 A44 44 0 0 1 106 54"/>
+                  <line class="lvl" x1="20" y1="37" x2="100" y2="37"/>
+                  <g id="rollVeh" transform="rotate(0 60 37)">
+                    <path class="silh" d="M40 44 L40 24 Q40 18 48 18 L72 18 Q80 18 80 24 L80 44 L72 44 A7 7 0 0 0 58 44 L62 44 A7 7 0 0 0 48 44 Z"/>
+                    <rect class="silh" x="44" y="14" width="32" height="3" rx="1.5"/>
+                    <circle cx="45" cy="45" r="6" class="silh"/><circle cx="75" cy="45" r="6" class="silh"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="incDeg"><span id="rollVal">0°</span><span class="u">Roll</span></div>
+            </div>
+            <svg class="incCompass" viewBox="0 0 80 80">
+              <circle class="compRing" cx="40" cy="40" r="34"/>
+              <g id="compDial">
+                <polygon class="needleN" points="40,12 36,42 44,42"/>
+                <polygon fill="#5f6873" points="40,68 36,42 44,42" opacity=".6"/>
+                <text class="compTxt" x="40" y="26" text-anchor="middle">N</text>
+                <text class="compTxt" x="40" y="78" text-anchor="middle">S</text>
+                <text class="compTxt" x="70" y="44" text-anchor="middle">E</text>
+                <text class="compTxt" x="10" y="44" text-anchor="middle">W</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- scenes -->
+        <div class="scenesT">
+          <div class="scene act"><span class="si">◧</span><span class="sn">Trail</span></div>
+          <div class="scene"><span class="si">⛺</span><span class="sn">Camp</span></div>
+          <div class="scene"><span class="si">⌁</span><span class="sn">Highway</span></div>
+          <div class="scene"><span class="si">☾</span><span class="sn">Night</span></div>
+        </div>
+
+        <!-- app shortcuts -->
+        <div class="tile appsT">
+          <div class="lbl">Apps</div>
+          <div class="approw" id="shortcutRow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- persistent taskbar -->
+  <div class="taskbar">
+    <div class="tbapps" id="dock"></div>
+    <div class="tbsep"></div>
+    <div class="tbmedia" id="tbMedia">
+      <div class="art"></div>
+      <div class="tbmeta"><div class="t" id="tbNpTitle">—</div><div class="a" id="tbNpArtist">—</div></div>
+    </div>
+    <div class="tbspace"></div>
+    <div class="tbright">
+      <span class="volt" id="volt">12.6V</span>
+      <span id="tbNet">Wi-Fi</span>
+      <span class="clk" id="tbClock">--:--</span>
+    </div>
+  </div>
+</div>
+
+<!-- app drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawerHead">
+    <input class="search" id="search" placeholder="Search apps" autocomplete="off">
+    <button class="close" id="drawerClose">✕</button>
+  </div>
+  <div class="drawerGrid" id="drawerGrid"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

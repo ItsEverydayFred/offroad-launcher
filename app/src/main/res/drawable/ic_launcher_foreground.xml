@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- compass-style mark in accent -->
+    <group android:translateX="0" android:translateY="0">
+        <path android:strokeColor="#E6902E" android:strokeWidth="3" android:fillColor="#00000000"
+            android:pathData="M54,30 A24,24 0 1,0 54.01,30 Z" />
+        <path android:fillColor="#E6902E"
+            android:pathData="M54,36 L60,58 L54,53 L48,58 Z" />
+        <path android:fillColor="#6B7580"
+            android:pathData="M54,72 L48,50 L54,55 L60,50 Z" />
+    </group>
+</vector>
